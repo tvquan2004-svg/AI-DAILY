@@ -2,7 +2,6 @@ import argparse
 import sys
 import logging
 import config
-from services.gmail_service import fetch_unread_emails
 from services.github_service import fetch_trending_repositories
 from services.news_service import fetch_rss_news
 from services.ai_service import generate_briefing
@@ -38,10 +37,6 @@ def main():
     # 1. Fetch data from sources
     logger.info("Step 1: Collecting data from APIs and feeds...")
     
-    # Gmail
-    logger.info("Fetching unread emails...")
-    emails = fetch_unread_emails()
-    
     # GitHub Trending
     logger.info("Fetching trending GitHub repositories...")
     github_repos = fetch_trending_repositories()
@@ -50,9 +45,9 @@ def main():
     logger.info("Fetching AI & IT News RSS feeds...")
     news_items = fetch_rss_news()
     
-    # 2. Run through OpenAI Summarization Layer
+    # 2. Run through Groq Summarization
     logger.info("Step 2: Sending data to Groq Summarization Layer...")
-    briefing = generate_briefing(emails, github_repos, news_items)
+    briefing = generate_briefing(github_repos, news_items)
     
     if not briefing:
         logger.error("Failed to generate briefing content.")

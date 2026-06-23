@@ -5,7 +5,7 @@ import config
 
 logger = logging.getLogger(__name__)
 
-def generate_briefing(emails, github_repos, news_items):
+def generate_briefing(github_repos, news_items):
     """
     Generates a daily morning briefing using Groq API.
     """
@@ -22,19 +22,6 @@ def generate_briefing(emails, github_repos, news_items):
             prompt_template = f.read()
             
         # Format the inputs into textual representations
-        formatted_emails = ""
-        if emails:
-            for idx, email in enumerate(emails, 1):
-                formatted_emails += (
-                    f"{idx}. From: {email['sender']}\n"
-                    f"   Subject: {email['subject']}\n"
-                    f"   Date: {email['date']}\n"
-                    f"   Snippet: {email['snippet']}\n"
-                    f"   Body: {email['body']}\n\n"
-                )
-        else:
-            formatted_emails = "No unread emails."
-            
         formatted_github = ""
         if github_repos:
             for idx, repo in enumerate(github_repos, 1):
@@ -61,7 +48,6 @@ def generate_briefing(emails, github_repos, news_items):
             
         # Populate the template
         prompt = prompt_template.format(
-            emails=formatted_emails,
             github_repos=formatted_github,
             news_items=formatted_news
         )
