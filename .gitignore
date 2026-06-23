@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Environment files (kept local)
+.env
+.env.*
+*.env
+
+# Markdown files (kept local, except README.md)
+*.md
+**/*.md
+!README.md
+!**/README.md
